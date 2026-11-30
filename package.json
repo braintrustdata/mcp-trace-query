@@ -1,0 +1,22 @@
+{
+  "name": "mcp-trace-query",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "fixture": "tsx tau2_fixture.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.21",
+    "tsx": "4.20.6",
+    "typescript": "5.5.4"
+  },
+  "license": "CC-BY-NC-SA-4.0"
+}

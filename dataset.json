@@ -1,0 +1,163 @@
+{
+  "repository": "sierra-research/tau2-bench",
+  "revision": "768f3d8fe8528b4f32a5096f9ed008ae50f48ead",
+  "archive_sha256": "7b228947d3c90719fb4107ec501064edaa27ee21ea6ac72689eb417928e6aae9",
+  "files": [
+    {
+      "name": "claude-3-7-sonnet-20250219_airline_default_gpt-4.1-2025-04-14_4trials.json",
+      "size": 10551448,
+      "sha": "aa5ff43544e0fb3bd49ce682ba9c0d7bad10e74a",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/claude-3-7-sonnet-20250219_airline_default_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "claude-3-7-sonnet-20250219_retail_default_gpt-4.1-2025-04-14_4trials.json",
+      "size": 24908843,
+      "sha": "1b0e345db5bd9ae5cecfc70ff399f590be70c4f8",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/claude-3-7-sonnet-20250219_retail_default_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "claude-3-7-sonnet-20250219_telecom_default_gpt-4.1-2025-04-14_4trials.json",
+      "size": 41190190,
+      "sha": "25242a9374cc025c219fbd7b8eec94d48acd8ac5",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/claude-3-7-sonnet-20250219_telecom_default_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "gpt-4.1-2025-04-14_airline_default_gpt-4.1-2025-04-14_4trials.json",
+      "size": 8790399,
+      "sha": "f4847076cbf6e509098d22fbf26ff26a7f2b4603",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/gpt-4.1-2025-04-14_airline_default_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "gpt-4.1-2025-04-14_retail_default_gpt-4.1-2025-04-14_4trials.json",
+      "size": 22044059,
+      "sha": "b30d695834f16ddbb114e254e9fc35376d819f6b",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/gpt-4.1-2025-04-14_retail_default_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "gpt-4.1-2025-04-14_telecom-workflow_default_gpt-4.1-2025-04-14_4trials.json",
+      "size": 36650395,
+      "sha": "8d04499576a660637f15dfbaf90e90106da6c014",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/gpt-4.1-2025-04-14_telecom-workflow_default_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "gpt-4.1-2025-04-14_telecom-workflow_no-user-op_gpt-4.1-2025-04-14_4trials.json",
+      "size": 18979307,
+      "sha": "5b6b0bb19c47861801cdb36d1a08796062d4ed7b",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/gpt-4.1-2025-04-14_telecom-workflow_no-user-op_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "gpt-4.1-2025-04-14_telecom-workflow_no-user_gpt-4.1-2025-04-14_4trials.json",
+      "size": 21830832,
+      "sha": "579ec9f2a70ba0c8ebfa3380b973f0e390c03f70",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/gpt-4.1-2025-04-14_telecom-workflow_no-user_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "gpt-4.1-2025-04-14_telecom-workflow_op_gpt-4.1-2025-04-14_4trials.json",
+      "size": 29914505,
+      "sha": "ca729ab0e575fb4a85ddbebab49762407017a801",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/gpt-4.1-2025-04-14_telecom-workflow_op_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "gpt-4.1-2025-04-14_telecom_default_gpt-4.1-2025-04-14_4trials.json",
+      "size": 37463627,
+      "sha": "bce33ce98057cb58d22815d328396d41bf9ef1ba",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/gpt-4.1-2025-04-14_telecom_default_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "gpt-4.1-2025-04-14_telecom_no-user-op_gpt-4.1-2025-04-14_4trials.json",
+      "size": 17661055,
+      "sha": "a28f81a72a130e6c13a886c96fd39bc2696bc26a",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/gpt-4.1-2025-04-14_telecom_no-user-op_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "gpt-4.1-2025-04-14_telecom_no-user_gpt-4.1-2025-04-14_4trials.json",
+      "size": 20424962,
+      "sha": "adf312d7d06d79e385991a9a6526681631059bd2",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/gpt-4.1-2025-04-14_telecom_no-user_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "gpt-4.1-2025-04-14_telecom_op_gpt-4.1-2025-04-14_4trials.json",
+      "size": 27807798,
+      "sha": "9f1d32c27e551cdd601950990eb8f5d828489da8",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/gpt-4.1-2025-04-14_telecom_op_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "gpt-4.1-mini-2025-04-14_airline_base_gpt-4.1-2025-04-14_4trials.json",
+      "size": 9781836,
+      "sha": "cfd3fc81927dab2ed942251ee5b4066e6a78cb1c",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/gpt-4.1-mini-2025-04-14_airline_base_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "gpt-4.1-mini-2025-04-14_retail_base_gpt-4.1-2025-04-14_4trials.json",
+      "size": 23697012,
+      "sha": "8a55836aa5e9ed735c9900c0e357b1dd80f71c28",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/gpt-4.1-mini-2025-04-14_retail_base_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "gpt-4.1-mini-2025-04-14_telecom_base_gpt-4.1-2025-04-14_4trials.json",
+      "size": 51038687,
+      "sha": "dbf2417f7878315b80fc9c9605a9dbf93fe04fd6",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/gpt-4.1-mini-2025-04-14_telecom_base_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "o4-mini-2025-04-16_airline_default_gpt-4.1-2025-04-14_4trials.json",
+      "size": 7599444,
+      "sha": "83f3a42988689f8dd1c02c2b4dd7119b2af438a8",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/o4-mini-2025-04-16_airline_default_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "o4-mini-2025-04-16_retail_default_gpt-4.1-2025-04-14_4trials.json",
+      "size": 22066527,
+      "sha": "bfd1be3546169e95d47f49c8b6fdf59e93a20188",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/o4-mini-2025-04-16_retail_default_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "o4-mini-2025-04-16_telecom-workflow_default_gpt-4.1-2025-04-14_4trials.json",
+      "size": 30948963,
+      "sha": "502833b9fac89307a5d2d151bf4377b0cb215082",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/o4-mini-2025-04-16_telecom-workflow_default_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "o4-mini-2025-04-16_telecom-workflow_no-user-op_gpt-4.1-2025-04-14_4trials.json",
+      "size": 12643568,
+      "sha": "3a1020533aefd786bb5c49989cdf1fec418c3bb0",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/o4-mini-2025-04-16_telecom-workflow_no-user-op_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "o4-mini-2025-04-16_telecom-workflow_no-user_gpt-4.1-2025-04-14_4trials.json",
+      "size": 19507680,
+      "sha": "825548c770629508762ef02768c9cdfec0f5ff6f",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/o4-mini-2025-04-16_telecom-workflow_no-user_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "o4-mini-2025-04-16_telecom-workflow_op_gpt-4.1-2025-04-14_4trials.json",
+      "size": 21110370,
+      "sha": "16bf36840afd8bd3bea253124c93991bc2513090",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/o4-mini-2025-04-16_telecom-workflow_op_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "o4-mini-2025-04-16_telecom_default_gpt-4.1-2025-04-14_4trials.json",
+      "size": 36801670,
+      "sha": "17d091253fb096b00dfa62a1e8858cdbdae1e007",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/o4-mini-2025-04-16_telecom_default_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "o4-mini-2025-04-16_telecom_no-user-op_gpt-4.1-2025-04-14_4trials.json",
+      "size": 12921123,
+      "sha": "ea8c72c5d42699cfb6e81f9bedfeb582e00ddb2b",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/o4-mini-2025-04-16_telecom_no-user-op_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "o4-mini-2025-04-16_telecom_no-user_gpt-4.1-2025-04-14_4trials.json",
+      "size": 19167803,
+      "sha": "c2229c815437b5414a51cf84609bb64752f62a21",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/o4-mini-2025-04-16_telecom_no-user_gpt-4.1-2025-04-14_4trials.json"
+    },
+    {
+      "name": "o4-mini-2025-04-16_telecom_op_gpt-4.1-2025-04-14_4trials.json",
+      "size": 18335869,
+      "sha": "491fe17d71a2dd511071d80f8c5dce74f2ed28ee",
+      "download_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/data/tau2/results/final/o4-mini-2025-04-16_telecom_op_gpt-4.1-2025-04-14_4trials.json"
+    }
+  ]
+}
