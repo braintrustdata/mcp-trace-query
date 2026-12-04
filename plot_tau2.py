@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 
 NAMES = {"braintrust": "Braintrust", "langfuse": "Langfuse", "langsmith": "LangSmith", "datadog": "Datadog"}
-AGENTS = {"codex": "Codex", "claude": "Claude Code"}
+AGENTS = {"codex": "Codex", "claude": "Claude Code", "pi": "Pi", "antigravity": "Antigravity"}
 METRICS = [
     ("spend_per_correct_usd", "Model spend per correct answer", lambda value: f"${value:.2f}"),
     ("model_spend_usd", "Total model spend", lambda value: f"${value:.2f}"),

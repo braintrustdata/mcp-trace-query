@@ -1,8 +1,13 @@
 # MCP cost-per-task benchmark
 
-Reproduce the main benchmark from [Why we measure cost per task in agent observability](https://braintrust.dev/blog/optimizing-cost-per-task-in-our-mcp): Codex and Claude Code answering the same 20 questions over 4,000 τ²-bench traces through Braintrust, Langfuse, LangSmith, and Datadog MCPs.
+Run 20 trace investigations over the same 4,000 τ²-bench conversations using your own observability accounts. This repo covers two evaluations:
 
-You need your own observability accounts and authenticated agent CLIs. You can run any subset of the four platforms. Imports and agent runs may incur charges in your accounts.
+| Evaluation | Agent and tool access | Platforms |
+| --- | --- | --- |
+| [Why we measure cost per task](https://www.braintrust.dev/blog/optimizing-cost-per-task-in-our-mcp) | Codex with Code Mode and Claude Code with direct MCP | Braintrust, LangSmith, Langfuse, Datadog |
+| [Gemini 4 Neon in Pi and Antigravity](https://www.braintrust.dev/evals/gemini-4-neon-trace-investigations) | Pi with Code Mode and Antigravity with direct MCP | Braintrust for Pi. All four platforms for Antigravity. |
+
+Choose the agents and platforms you want to run. Imports and model calls may incur charges.
 
 ## 1. Install
 
@@ -15,6 +20,8 @@ uv sync --locked --python 3.11
 pnpm install --frozen-lockfile
 ```
 
+### Codex and Claude Code
+
 The benchmark used Codex 0.169.1 with GPT-6.2 Sol at `xhigh` and Code Mode enabled, and Claude Code 2.1.332 with Opus 5.5 at `xhigh` and direct MCP tools. Install those CLI versions if available, then sign in:
 
 ```bash
@@ -25,6 +32,12 @@ claude
 ```
 
 Finish Claude's sign-in and initial setup, then exit it. Your agent accounts need access to the models above. The runners use those model settings and record the installed CLI versions. Hosted services and models can change, so your results may differ from the post.
+
+### Pi and Antigravity
+
+Install Pi 1.7.0 with `pnpm add -g @earendil-works/pi-coding-agent@1.7.0` and install [Antigravity CLI](https://antigravity.google/docs/install/) **1.5.21** for your OS. Check the versions with `pi --version` and `agy --version`. The [pinned release manifest](https://github.com/Homebrew/homebrew-cask/blob/a10b2c9aad10acb326525ae853533b70bc2ebf21/Casks/a/antigravity-cli.rb) lists the release artifacts and checksums. Use a Gemini API key with access to Gemini 4 Neon and add it to `GEMINI_API_KEY` in the environment file in step 3.
+
+Use a clean Antigravity profile with no personal plugins or global MCP servers. The runner creates a fresh workspace for each question and configures the selected platform there. Pi gets a fresh profile for each question.
 
 ## 2. Download and prepare the data
 
@@ -114,7 +127,7 @@ uv run python run_benchmark.py codex --fixture "$TAU2_MCP_FIXTURE_DIR" \
 
 Replace `braintrust` with any seeded platform. `--check` checks the manifests, CLI, and MCP connection without running a model.
 
-For the full comparison, set `sources` to your seeded platforms and run both agents:
+For the original Codex and Claude Code comparison, set `sources` to your seeded platforms and run both agents:
 
 ```bash
 sources=braintrust,langfuse,langsmith,datadog
@@ -126,6 +139,23 @@ uv run python run_benchmark.py claude --fixture "$TAU2_MCP_FIXTURE_DIR" \
 
 Each question starts a fresh agent session with the selected platform's native MCP tools. Answers are scored against the public exports. The refund-attribution scorer explicitly excludes three manually reviewed cases where the denial concerned a different reservation; the same exclusions apply to every platform. Results and transcripts stay local. Repeating the same command resumes saved attempts; use a new output directory for a fresh run.
 
+### Run Gemini 4 Neon
+
+Use the same seeded fixture, questions, and scorer. This runner independently implements the published settings. Both harnesses use `xhigh` reasoning. Pi calls the Braintrust MCP from JavaScript in Code Mode. Antigravity calls each platform’s MCP directly.
+
+```bash
+uv run python run_benchmark.py pi --fixture "$TAU2_MCP_FIXTURE_DIR" \
+  --sources braintrust --output artifacts/pi-4000 --check
+uv run python run_benchmark.py pi --fixture "$TAU2_MCP_FIXTURE_DIR" \
+  --sources braintrust --output artifacts/pi-4000
+uv run python run_benchmark.py antigravity --fixture "$TAU2_MCP_FIXTURE_DIR" \
+  --sources braintrust --output artifacts/antigravity-4000
+```
+
+For the four-platform Antigravity run, use `--sources braintrust,langsmith,langfuse,datadog` with a fresh output directory. For a single-question smoke test, add `--cases no-connection-spend` and give it its own output directory. A local relay limits each session to the selected platform’s benchmark tools and measures calls and response content bytes.
+
+Neon spend uses the evaluation’s rates per million tokens: $3 for uncached input, $0.15 for cached input, and $15 for output. Total tokens include cache reads. The scorer checks the submitted answer even if the executor reported an error. Failed answers still contribute their usage to total spend. The article links the original attempts, including four replacements used for the Antigravity totals. A fresh run makes one attempt per question and can produce different answers and usage.
+
 ## 6. Generate the comparison
 
 ```bash
@@ -136,6 +166,19 @@ uv run python tau2_report.py claude "$TAU2_MCP_FIXTURE_DIR/cohort.json" \
 uv run python plot_tau2.py artifacts/codex-summary.jsonl artifacts/claude-summary.jsonl \
   --output artifacts/comparison.png
 ```
+
+For the two Neon runs on Braintrust:
+
+```bash
+for agent in pi antigravity; do
+  uv run python tau2_report.py "$agent" "$TAU2_MCP_FIXTURE_DIR/cohort.json" \
+    "artifacts/$agent-4000" --sources braintrust > "artifacts/$agent-summary.jsonl"
+done
+uv run python plot_tau2.py artifacts/pi-summary.jsonl artifacts/antigravity-summary.jsonl \
+  --output artifacts/neon.png
+```
+
+Pass the same `--sources` and `--cases` you used for the run when generating its summary. You can also pass summaries from all four harnesses to the plotting command.
 
 Open `artifacts/comparison.png` for the static chart and `artifacts/comparison.md` for the table. Use an `.svg` filename to generate a vector chart.
 

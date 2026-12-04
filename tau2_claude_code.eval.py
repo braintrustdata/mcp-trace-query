@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mcp_tools import exposed_tools
 from tau2_cohort import load_fixtures
-from tau2_investigation_cases import cases, default_case_ids, score
+from tau2_investigation_cases import cases, default_case_ids, parse_answer, score
 from tau2_mcp_run import agent_env, connection, payload_bytes, question_prompt, read_events, scope
 
 os.umask(0o077)
@@ -98,18 +98,6 @@ def summarize_usage(rows):
         first.get("cache_read_input_tokens"),
         list(dict.fromkeys(m for m, _ in requests.values())),
     )
-
-
-def parse_answer(text, required):
-    decoder = json.JSONDecoder()
-    for match in re.finditer(r"\{", text):
-        try:
-            value, _ = decoder.raw_decode(text[match.start() :])
-        except ValueError:
-            continue
-        if isinstance(value, dict) and set(required) <= value.keys():
-            return value
-    return None
 
 
 def result_bytes(content, transcript):

@@ -5,6 +5,27 @@ import requests
 from tau2_mcp_run import connection
 
 
+def rpc_response(response, sequence):
+    if "text/event-stream" not in response.headers.get("Content-Type", ""):
+        message = response.json()
+        if message.get("id") != sequence:
+            raise ValueError("MCP returned a different request ID")
+        return message
+    data = []
+    matches = []
+    for line in [*response.text.splitlines(), ""]:
+        if line.startswith("data:"):
+            data.append(line[5:].lstrip(" "))
+        elif not line and data:
+            message = json.loads("\n".join(data))
+            if message.get("id") == sequence:
+                matches.append(message)
+            data.clear()
+    if len(matches) != 1:
+        raise ValueError("MCP returned no unique response to the request")
+    return matches[0]
+
+
 def exposed_tools(source):
     url, headers, credentials = connection(source)
     with requests.Session() as session:
@@ -25,14 +46,7 @@ def exposed_tools(source):
                 session.headers["Mcp-Session-Id"] = session_id
             if sequence is None:
                 return None
-            if "text/event-stream" in response.headers.get("Content-Type", ""):
-                messages = [json.loads(line[5:]) for line in response.text.splitlines() if line.startswith("data:")]
-                matches = [message for message in messages if message.get("id") == sequence]
-                if len(matches) != 1:
-                    raise ValueError(f"{source} MCP returned no unique response to {method}")
-                result = matches[0]
-            else:
-                result = response.json()
+            result = rpc_response(response, sequence)
             if "error" in result:
                 raise RuntimeError(f"{source} MCP {method}: {result['error']}")
             return result["result"]

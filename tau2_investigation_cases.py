@@ -624,6 +624,18 @@ def check(found, want, key=""):
     return found == want
 
 
+def parse_answer(text, required):
+    decoder = json.JSONDecoder()
+    for match in re.finditer(r"\{", text):
+        try:
+            value, _ = decoder.raw_decode(text[match.start() :])
+        except ValueError:
+            continue
+        if isinstance(value, dict) and set(required) <= value.keys():
+            return value
+    return None
+
+
 def score(task, found, oracle):
     want = oracle[task]
     try:

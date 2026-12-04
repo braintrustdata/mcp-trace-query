@@ -3,6 +3,7 @@ import json
 import statistics
 from pathlib import Path
 
+from neon import VERSIONS
 from tau2_investigation_cases import default_case_ids, score
 from tau2_mcp_run import codex_mcp_payload_bytes
 
@@ -20,6 +21,15 @@ def summarize(agent, source, rows, oracle, rollout_dir):
                 size = codex_mcp_payload_bytes(rollout_dir, row["codexSessionId"], actual_calls)
             else:
                 size = row["mcpResponseBytes"]
+        elif agent in VERSIONS:
+            if row["agent"] != agent:
+                raise ValueError(f"Expected {agent} results, found {row['agent']}")
+            complete = bool(sum(row["usage"].values()))
+            actual_calls = row["mcp_calls"]
+            valid = True
+            cost = row["cost"]
+            fields = ("uncached_input", "cached_input", "output")
+            size = row["payload_bytes"]
         else:
             complete = row["usage"] and row.get("model_requests", 0) > 0 and not row.get("terminal_failure") and not row["timed_out"]
             actual_calls = row["mcp_calls"]
@@ -38,10 +48,10 @@ def summarize(agent, source, rows, oracle, rollout_dir):
         tokens += sum(row["usage"].get(field, 0) for field in fields)
         calls += actual_calls
         payload += size
-    return {
+    result = {
         "agent": agent,
-        "models": sorted({model for row in rows for model in ([row.get("model")] if agent == "codex" else row.get("models", [])) if model}),
-        "code_mode": "on" if agent == "codex" and all(row.get("codeMode", "default") != "disabled" for row in rows) else "off",
+        "models": sorted({model for row in rows for model in ([row.get("model")] if agent != "claude" else row.get("models", [])) if model}),
+        "code_mode": "on" if agent == "pi" or agent == "codex" and all(row.get("codeMode", "default") != "disabled" for row in rows) else "off",
         "source": source,
         "correct": passed,
         "attempts": len(rows),
@@ -52,13 +62,16 @@ def summarize(agent, source, rows, oracle, rollout_dir):
         "mcp_response_bytes": payload,
         "median_seconds": statistics.median(row["seconds"] for row in rows),
     }
+    if agent in VERSIONS:
+        result["tokens_by_type"] = {field: sum(row["usage"][field] for row in rows) for field in fields}
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(
         description="Summarize τ²-bench attempts, including failed answers in total spend."
     )
-    parser.add_argument("agent", choices=["codex", "claude"])
+    parser.add_argument("agent", choices=["codex", "claude", *VERSIONS])
     parser.add_argument("cohort", type=Path)
     parser.add_argument("run_dirs", nargs="+", type=Path)
     parser.add_argument("--sources", required=True)
